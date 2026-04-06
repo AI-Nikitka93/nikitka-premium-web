@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose an improvement to the storefront demo, docs, or deploy workflow.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: The README explains local setup, but it does not show a clear smoke-test path.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      placeholder: Add a quick validation section with the minimum commands and expected routes.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      placeholder: A docs-only update, a script change, or no change.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - README and docs
+        - Storefront UI
+        - Account flow
+        - Concierge
+        - Deployment and CI
+        - Data and D1
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: I understand this repository is a demo storefront, not a production commerce guarantee
+          required: true

@@ -1,0 +1,15 @@
+---
+interface Props {
+  account: App.Locals['account'];
+}
+
+const { account } = Astro.props;
+const label = account?.fullName?.trim() || account?.email || 'Кабинет';
+---
+
+<a
+  href={account ? '/account' : '/account/sign-in'}
+  class="focus-ring inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+>
+  {account ? label : 'Войти'}
+</a>

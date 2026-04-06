@@ -1,0 +1,370 @@
+---
+import ProductCard from '../components/astro/catalog/ProductCard.astro';
+import {
+  featuredProductIds,
+  formatStarsPrice,
+  type CatalogProduct,
+} from '../data/catalog';
+import { staticCatalogCategories, staticCatalogProducts } from '../lib/catalogStatic';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = true;
+
+const catalogCategories = staticCatalogCategories;
+const catalogProducts = staticCatalogProducts;
+const totalProducts = catalogProducts.length;
+const totalCategories = catalogCategories.length;
+const telegramBotUrl = 'https://t.me/botikovodlj_bot';
+const telegramMiniAppUrl = 'https://flat-brook-a0f7.zimoaiart.workers.dev/app';
+const featuredProducts = featuredProductIds
+  .map((id) => catalogProducts.find((product) => product.id === id))
+  .filter((product): product is CatalogProduct => Boolean(product));
+const categorySections = catalogCategories.map((category) => ({
+  ...category,
+  products: catalogProducts.filter((product) => product.categorySlug === category.slug),
+}));
+const footwearProducts = catalogProducts.filter((product) => product.categorySlug === 'footwear').slice(0, 3);
+const collectionHighlights = categorySections.map((category) => ({
+  slug: category.slug,
+  title: category.title,
+  icon: category.icon,
+  count: category.products.length,
+  lead: category.products[0],
+}));
+---
+
+<BaseLayout
+  title="NIKITKA PREMIUM | Belarus Heritage"
+  description="Премиальная коллекция NIKITKA PREMIUM: одежда, обувь, аксессуары и сувениры в эстетике Belarus Heritage."
+  conciergeProducts={catalogProducts}
+>
+  <main class="mx-auto min-h-screen w-full max-w-content px-4 pb-20 pt-6 sm:px-6 lg:px-10">
+    <header class="flex flex-col gap-4 border-b border-border-soft pb-5 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex items-center gap-4">
+        <img src="/miniapp/optimized/brand-seal.webp" alt="" class="h-14 w-14 object-contain" loading="eager" decoding="async" fetchpriority="high" />
+        <div>
+          <p class="font-display text-ui font-semibold uppercase tracking-[0.22em] text-brand-metal">NIKITKA PREMIUM</p>
+          <p class="mt-2 text-ui text-text-secondary">Коллекция в эстетике Belarus Heritage</p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap gap-3 text-ui text-text-secondary">
+        <a class="focus-ring inline-flex h-control-md items-center rounded-pill border border-border-soft bg-surface-1 px-4 transition duration-base ease-standard hover:border-border-accent hover:text-text-primary" href="#featured">Избранное</a>
+        <a class="focus-ring inline-flex h-control-md items-center rounded-pill border border-border-soft bg-surface-1 px-4 transition duration-base ease-standard hover:border-border-accent hover:text-text-primary" href="#collections">Коллекции</a>
+        <a class="focus-ring inline-flex h-control-md items-center rounded-pill border border-border-strong bg-surface-2 px-4 text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3" href="/catalog">Каталог</a>
+        <a class="focus-ring inline-flex h-control-md items-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3" href="/account/sign-in">Войти</a>
+      </nav>
+    </header>
+
+    <section
+      class="ornament-scanline relative mt-8 overflow-hidden rounded-xl border border-border-soft shadow-deep"
+    >
+      <img
+        src="/miniapp/hero-background.webp"
+        alt=""
+        width="1600"
+        height="1000"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,10,8,0.28)_0%,rgba(6,10,8,0.82)_100%)]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(143,35,51,0.24),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(111,143,131,0.16),transparent_24%)]"></div>
+      <div class="relative grid gap-8 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)] lg:items-end">
+        <div>
+          <p class="text-ui font-medium uppercase tracking-[0.28em] text-brand-metal">Luxury-tech Belarus Heritage</p>
+          <h1 class="mt-4 max-w-4xl font-display text-hero font-bold leading-tight text-balance text-text-primary">
+            NIKITKA PREMIUM для тех, кто выбирает вещи с характером, а не случайные покупки.
+          </h1>
+          <p class="mt-5 max-w-2xl text-body-lg text-text-secondary">
+            Одежда, обувь, аксессуары и сувениры в эстетике Red Forest Tech: глубокие тона,
+            белорусский культурный код и спокойный маршрут от выбора до заказа.
+          </p>
+          <p class="mt-4 max-w-2xl rounded-md border border-border-accent bg-surface-ai/70 px-4 py-3 text-ui text-text-accent">
+            Это не действующий магазин, а демонстрационный проект для портфолио. На нем показаны сайт,
+            Telegram-бот и mini app как единая витрина.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#featured"
+              class="focus-ring inline-flex h-control-lg items-center justify-center rounded-pill border border-transparent bg-brand px-6 font-medium text-text-primary shadow-accent transition duration-base ease-signature hover:-translate-y-px hover:bg-brand-hover"
+            >
+              Смотреть витрину
+            </a>
+            <a
+              href="/catalog"
+              class="focus-ring inline-flex h-control-lg items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-6 font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+            >
+              Открыть каталог
+            </a>
+          </div>
+        </div>
+
+        <aside class="surface-panel rounded-lg p-5 sm:p-6">
+          <p class="text-caption font-medium uppercase tracking-[0.24em] text-brand-metal">Коллекция</p>
+          <dl class="mt-5 space-y-4 text-ui text-text-secondary">
+            <div class="flex items-start justify-between gap-4 border-b border-border-soft pb-3">
+              <dt>Товаров</dt>
+              <dd class="text-right font-display text-h3 text-text-primary">{totalProducts}</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4 border-b border-border-soft pb-3">
+              <dt>Категорий</dt>
+              <dd class="text-right font-display text-h3 text-text-primary">{totalCategories}</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4 border-b border-border-soft pb-3">
+              <dt>Выбор</dt>
+              <dd class="text-right text-text-primary">Одежда, обувь и подарки</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <dt>Покупка</dt>
+              <dd class="rounded-sm border border-border-ai bg-surface-ai px-3 py-2 text-caption text-text-accent">
+                Корзина, помощь с выбором и быстрый заказ
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="mt-8 grid gap-4 lg:grid-cols-4">
+      <article class="rounded-lg border border-border-soft bg-surface-1 p-5 shadow-soft lg:col-span-2">
+        <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Философия</p>
+        <h2 class="mt-3 font-display text-h2 font-semibold">Коллекция с цельным характером и вниманием к деталям.</h2>
+        <p class="mt-3 text-ui text-text-secondary">
+          NIKITKA PREMIUM объединяет повседневные вещи, обувь и подарки в одной цельной эстетике:
+          спокойная подача, выразительные материалы и культурный контекст без лишнего шума.
+        </p>
+      </article>
+      <article class="rounded-lg border border-border-soft bg-surface-1 p-5 shadow-soft">
+        <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Акцент</p>
+        <h2 class="mt-3 font-display text-h2 font-semibold text-text-primary">{formatStarsPrice(859)}</h2>
+        <p class="mt-3 text-ui text-text-secondary">Polesie Mist Hiker задает тон обувной линии.</p>
+      </article>
+      <article class="rounded-lg border border-border-soft bg-surface-1 p-5 shadow-soft">
+        <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Подарки</p>
+        <h2 class="mt-3 font-display text-h2 font-semibold text-text-primary">11 сувениров</h2>
+        <p class="mt-3 text-ui text-text-secondary">Коллекционные подарки, интерьер и travel objects из Belarus Heritage.</p>
+      </article>
+    </section>
+
+    <section class="mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+      <article class="rounded-xl border border-border-soft bg-surface-1 p-5 shadow-soft sm:p-6">
+        <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Где открыть магазин</p>
+        <h2 class="mt-3 font-display text-h2 font-semibold text-text-primary">
+          У NIKITKA PREMIUM есть не только сайт, но и Telegram-бот с mini app.
+        </h2>
+        <p class="mt-4 max-w-2xl text-ui text-text-secondary">
+          Можно смотреть витрину на сайте, переходить в Telegram-бот для быстрых сценариев и открывать mini app,
+          если хочется более мобильный формат внутри Telegram.
+        </p>
+        <div class="mt-6 rounded-lg border border-border-soft bg-surface-2 p-4 sm:p-5">
+          <p class="text-caption uppercase tracking-[0.18em] text-brand-metal">Как это работает</p>
+          <div class="mt-4 grid gap-3 sm:grid-cols-3">
+            <div>
+              <p class="text-caption uppercase tracking-[0.16em] text-text-muted">01</p>
+              <p class="mt-2 text-ui font-medium text-text-primary">Смотрите полную витрину</p>
+              <p class="mt-2 text-ui text-text-secondary">На сайте удобно изучать коллекцию, карточки и детали товаров.</p>
+            </div>
+            <div>
+              <p class="text-caption uppercase tracking-[0.16em] text-text-muted">02</p>
+              <p class="mt-2 text-ui font-medium text-text-primary">Переходите в быстрый сценарий</p>
+              <p class="mt-2 text-ui text-text-secondary">Когда нужен короткий маршрут, можно уйти в Telegram-бот или открыть mini app.</p>
+            </div>
+            <div>
+              <p class="text-caption uppercase tracking-[0.16em] text-text-muted">03</p>
+              <p class="mt-2 text-ui font-medium text-text-primary">Оформляйте там, где привычнее</p>
+              <p class="mt-2 text-ui text-text-secondary">Одна и та же витрина доступна в нескольких точках входа без разрыва стиля.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="/catalog"
+            class="inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+          >
+            Открыть каталог
+          </a>
+          <a
+            href={telegramBotUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+          >
+            Перейти в Telegram
+          </a>
+        </div>
+      </article>
+
+      <div class="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+        <article class="rounded-xl border border-border-soft bg-surface-1 p-5 shadow-soft">
+          <p class="text-caption uppercase tracking-[0.18em] text-brand-metal">Сайт</p>
+          <h3 class="mt-2 font-display text-h3 font-semibold text-text-primary">Полная витрина</h3>
+          <p class="mt-3 text-ui text-text-secondary">
+            Главная, каталог и карточки товаров для спокойного просмотра с любого устройства.
+          </p>
+          <a
+            href="/catalog"
+            class="mt-4 inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+          >
+            Открыть каталог
+          </a>
+        </article>
+
+        <article class="rounded-xl border border-border-soft bg-surface-1 p-5 shadow-soft">
+          <p class="text-caption uppercase tracking-[0.18em] text-brand-metal">Telegram-бот</p>
+          <h3 class="mt-2 font-display text-h3 font-semibold text-text-primary">Быстрый вход через Telegram</h3>
+          <p class="mt-3 text-ui text-text-secondary">
+            Каталог, быстрые сценарии и контакт с ботом прямо в Telegram без отдельного сайта.
+          </p>
+          <a
+            href={telegramBotUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="mt-4 inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+          >
+            Открыть бота
+          </a>
+        </article>
+
+        <article class="rounded-xl border border-border-soft bg-surface-1 p-5 shadow-soft">
+          <p class="text-caption uppercase tracking-[0.18em] text-brand-metal">Mini App</p>
+          <h3 class="mt-2 font-display text-h3 font-semibold text-text-primary">Мобильная витрина в Telegram</h3>
+          <p class="mt-3 text-ui text-text-secondary">
+            Отдельный mini app для Telegram с каталогом, cart-flow и привычным мобильным сценарием.
+          </p>
+          <a
+            href={telegramMiniAppUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="mt-4 inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+          >
+            Открыть mini app
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="featured" class="defer-render mt-12">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Featured Drop</p>
+          <h2 class="mt-2 font-display text-h1 font-semibold text-text-primary">Портфолио-витрина, собранная как цельный digital-концепт</h2>
+        </div>
+        <a
+          href="/catalog"
+          class="focus-ring inline-flex h-control-md items-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          Полный каталог
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {featuredProducts.map((product) => (
+          <ProductCard
+            product={product}
+            categoryTitle={catalogCategories.find((category) => category.slug === product.categorySlug)?.title}
+            featured={true}
+          />
+        ))}
+      </div>
+    </section>
+
+    <section id="collections" class="defer-render mt-14">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Коллекции</p>
+          <h2 class="mt-2 font-display text-h1 font-semibold text-text-primary">Основные направления витрины</h2>
+        </div>
+        <a
+          href="/catalog"
+          class="focus-ring inline-flex h-control-md items-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          Полный каталог
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {collectionHighlights.map((category) => (
+          <article class="rounded-xl border border-border-soft bg-surface-1 p-5 shadow-soft">
+            <div class="flex items-center gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg border border-border-soft bg-surface-2">
+                <img src={category.icon} alt="" class="h-6 w-6 object-contain" loading="lazy" decoding="async" />
+              </div>
+              <div>
+                <p class="text-caption uppercase tracking-[0.18em] text-brand-metal">Коллекция</p>
+                <h3 class="mt-1 font-display text-h3 font-semibold text-text-primary">{category.title}</h3>
+              </div>
+            </div>
+            <p class="mt-4 text-ui text-text-secondary">{category.count} товаров в этом направлении.</p>
+            {category.lead && (
+              <a href={`/product/${category.lead.slug}`} class="mt-4 block overflow-hidden rounded-lg border border-border-soft bg-surface-2">
+                <img
+                  src={category.lead.image}
+                  alt={category.lead.title}
+                  class="aspect-[4/3] w-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                  fetchpriority="low"
+                />
+              </a>
+            )}
+            <a
+              href={`/catalog#${category.slug}`}
+              class="mt-4 inline-flex h-control-md items-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+            >
+              Смотреть раздел
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="defer-render mt-14 grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)]">
+      <article class="rounded-xl border border-border-soft bg-surface-1 p-5 shadow-soft sm:p-6">
+        <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Обувь</p>
+        <h2 class="mt-3 font-display text-h2 font-semibold text-text-primary">Линейка, которую хочется смотреть отдельно.</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          {footwearProducts.map((product) => (
+            <a href={`/product/${product.slug}`} class="rounded-md border border-border-soft bg-surface-2 p-4 transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3">
+              <img
+                src={product.image}
+                alt={product.title}
+                class="aspect-[4/5] w-full rounded-sm object-cover object-center"
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
+              />
+              <p class="text-caption uppercase tracking-[0.18em] text-brand-metal">{product.badge}</p>
+              <p class="mt-3 font-medium text-text-primary">{product.title}</p>
+              <p class="mt-2 text-caption text-text-secondary">{product.description}</p>
+              <p class="mt-3 text-caption text-text-secondary">{formatStarsPrice(product.priceStars)}</p>
+            </a>
+          ))}
+        </div>
+      </article>
+
+      <article id="checkout-intent" class="rounded-xl border border-border-accent bg-surface-1 p-5 shadow-accent sm:p-6">
+        <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Как заказать</p>
+        <h2 class="mt-3 font-display text-h2 font-semibold text-text-primary">Простой маршрут от выбора до подтверждения.</h2>
+        <p class="mt-4 text-ui text-text-secondary">
+          Выберите товар, при необходимости уточните размер или стиль, затем отправьте заказ.
+          Менеджер свяжется с вами и подтвердит детали.
+        </p>
+        <div class="mt-6 space-y-3">
+          <div class="rounded-md border border-border-soft bg-surface-2 p-4">
+            <p class="text-caption uppercase tracking-[0.18em] text-text-muted">Step 1</p>
+            <p class="mt-2 text-ui text-text-primary">Выберите товар и добавьте его в корзину</p>
+          </div>
+          <div class="rounded-md border border-border-soft bg-surface-2 p-4">
+            <p class="text-caption uppercase tracking-[0.18em] text-text-muted">Step 2</p>
+            <p class="mt-2 text-ui text-text-primary">При необходимости откройте помощника по размеру и стилю</p>
+          </div>
+          <div class="rounded-md border border-border-soft bg-surface-2 p-4">
+            <p class="text-caption uppercase tracking-[0.18em] text-text-muted">Step 3</p>
+            <p class="mt-2 text-ui text-text-primary">Оставьте контакт и дождитесь подтверждения заказа</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</BaseLayout>

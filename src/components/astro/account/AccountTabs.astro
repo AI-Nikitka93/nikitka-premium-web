@@ -1,0 +1,34 @@
+---
+interface Props {
+  current: 'dashboard' | 'orders' | 'bonuses' | 'profile';
+}
+
+const { current } = Astro.props;
+
+const tabs = [
+  { href: '/account', label: 'Обзор', key: 'dashboard' },
+  { href: '/account/orders', label: 'Заказы', key: 'orders' },
+  { href: '/account/bonuses', label: 'Бонусы', key: 'bonuses' },
+  { href: '/account/profile', label: 'Профиль', key: 'profile' },
+] as const;
+---
+
+<nav class="mt-6 flex flex-wrap gap-3">
+  {tabs.map((tab) => {
+    const active = tab.key === current;
+
+    return (
+      <a
+        href={tab.href}
+        class:list={[
+          'focus-ring inline-flex h-control-md items-center rounded-pill border px-4 text-ui transition duration-base ease-standard',
+          active
+            ? 'border-border-ai bg-surface-ai text-text-primary shadow-ai'
+            : 'border-border-soft bg-surface-1 text-text-secondary hover:border-border-accent hover:text-text-primary',
+        ]}
+      >
+        {tab.label}
+      </a>
+    );
+  })}
+</nav>

@@ -1,0 +1,58 @@
+---
+import type { CatalogProduct } from '../data/catalog';
+import type { ConciergeProductContext } from '../store/conciergeStore';
+import CartDrawerIsland from '../components/react/cart/CartDrawerIsland';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  conciergeProducts?: CatalogProduct[];
+  conciergeContextProduct?: ConciergeProductContext | null;
+}
+
+const {
+  title = 'NIKITKA PREMIUM',
+  description = 'Premium Belarus Heritage storefront with AI concierge and shared commerce core.',
+  conciergeProducts = [],
+  conciergeContextProduct = null,
+} = Astro.props;
+
+void conciergeProducts;
+void conciergeContextProduct;
+
+const portfolioDisclaimer =
+  'Важно: NIKITKA PREMIUM не является реальным магазином. Это демонстрационный проект для портфолио с сайтом, Telegram-ботом и mini app.';
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#09110e" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-canvas text-text-primary">
+    <div class="border-b border-border-accent bg-surface-ai/90 backdrop-blur-sm">
+      <div class="mx-auto flex w-full max-w-content items-center justify-center px-4 py-3 text-center sm:px-6 lg:px-10">
+        <p class="max-w-4xl text-caption uppercase tracking-[0.16em] text-text-accent">
+          {portfolioDisclaimer}
+        </p>
+      </div>
+    </div>
+    <slot />
+    <CartDrawerIsland client:only="react" />
+    <footer class="border-t border-border-soft bg-surface-1/80">
+      <div class="mx-auto w-full max-w-content px-4 py-5 sm:px-6 lg:px-10">
+        <p class="text-center text-caption text-text-secondary">
+          NIKITKA PREMIUM показан как концепт для портфолио. Покупка товаров и работа магазина здесь не осуществляются.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

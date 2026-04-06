@@ -1,0 +1,68 @@
+---
+import AccountAuthIsland from '../../components/react/account/AccountAuthIsland';
+import { resolveServerEnv } from '../../lib/server/serverEnv';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const prerender = true;
+
+const serverEnv = resolveServerEnv();
+const googleEnabled = Boolean(serverEnv.GOOGLE_CLIENT_ID?.trim() && serverEnv.GOOGLE_CLIENT_SECRET?.trim());
+const githubEnabled = Boolean(serverEnv.GITHUB_CLIENT_ID?.trim() && serverEnv.GITHUB_CLIENT_SECRET?.trim());
+---
+
+<BaseLayout
+  title="Вход | NIKITKA PREMIUM"
+  description="Вход в личный кабинет NIKITKA PREMIUM по коду без пароля."
+>
+  <main class="mx-auto min-h-screen w-full max-w-content px-4 pb-20 pt-6 sm:px-6 lg:px-10">
+    <header class="flex flex-col gap-4 border-b border-border-soft pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="text-caption uppercase tracking-[0.24em] text-brand-metal">Кабинет</p>
+        <h1 class="mt-3 font-display text-display font-bold text-text-primary">Вход и создание профиля</h1>
+        <p class="mt-3 max-w-2xl text-body-lg text-text-secondary">
+          Google, GitHub или одноразовый email-код вместо пароля. Кабинет хранит заказы, бонусы и контактные данные в одном месте.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/"
+          class="focus-ring inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          На главную
+        </a>
+        <a
+          href="/catalog"
+          class="focus-ring inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          Каталог
+        </a>
+      </div>
+    </header>
+
+    <section class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <AccountAuthIsland client:only="react" googleEnabled={googleEnabled} githubEnabled={githubEnabled} />
+
+      <aside class="rounded-[28px] border border-border-ai bg-surface-ai p-6 shadow-ai sm:p-8">
+        <p class="text-caption uppercase tracking-[0.22em] text-brand-ai">Что дает кабинет</p>
+        <div class="mt-5 space-y-4">
+          <div class="rounded-2xl border border-border-soft bg-[rgba(9,17,14,0.32)] p-4">
+            <p class="font-medium text-text-primary">История заказов</p>
+            <p class="mt-2 text-ui text-text-secondary">Все заявки и их статус в одном месте.</p>
+          </div>
+          <div class="rounded-2xl border border-border-soft bg-[rgba(9,17,14,0.32)] p-4">
+            <p class="font-medium text-text-primary">Бонусные Stars</p>
+            <p class="mt-2 text-ui text-text-secondary">Приветственный бонус и начисления за будущие покупки.</p>
+          </div>
+          <div class="rounded-2xl border border-border-soft bg-[rgba(9,17,14,0.32)] p-4">
+            <p class="font-medium text-text-primary">Быстрый заказ</p>
+            <p class="mt-2 text-ui text-text-secondary">Контакты и предпочтения будут подставляться автоматически.</p>
+          </div>
+          <div class="rounded-2xl border border-border-soft bg-[rgba(9,17,14,0.32)] p-4">
+            <p class="font-medium text-text-primary">Социальный вход</p>
+            <p class="mt-2 text-ui text-text-secondary">Google и GitHub можно подключить бесплатно через собственные OAuth-приложения.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</BaseLayout>

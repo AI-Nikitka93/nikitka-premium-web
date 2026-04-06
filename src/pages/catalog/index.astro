@@ -1,0 +1,123 @@
+---
+import { getCategoryGlyph } from '../../data/catalog';
+import ProductCard from '../../components/astro/catalog/ProductCard.astro';
+import CatalogFilterIsland from '../../components/react/catalog/CatalogFilterIsland';
+import { staticCatalogCategories, staticCatalogProducts } from '../../lib/catalogStatic';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const prerender = true;
+
+const catalogCategories = staticCatalogCategories;
+const catalogProducts = staticCatalogProducts;
+const productsByCategory = catalogCategories
+  .map((category) => ({
+    ...category,
+    products: catalogProducts.filter((product) => product.categorySlug === category.slug),
+  }))
+  .filter((category) => category.products.length > 0);
+const categoryOptions = catalogCategories.map((category) => ({
+  slug: category.slug,
+  title: category.title,
+}));
+---
+
+<BaseLayout
+  title="Каталог | NIKITKA PREMIUM"
+  description="Полный каталог NIKITKA PREMIUM: одежда, обувь, аксессуары и сувениры Belarus Heritage."
+  conciergeProducts={catalogProducts}
+>
+  <main class="mx-auto min-h-screen w-full max-w-content px-4 pb-20 pt-6 sm:px-6 lg:px-10">
+    <header class="flex flex-col gap-4 border-b border-border-soft pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="text-caption uppercase tracking-[0.24em] text-brand-metal">Каталог</p>
+        <h1 class="mt-3 font-display text-display font-bold text-text-primary">Полная витрина NIKITKA PREMIUM</h1>
+        <p class="mt-3 max-w-2xl text-body-lg text-text-secondary">
+          Одежда, обувь, аксессуары и подарки в единой эстетике Belarus Heritage.
+        </p>
+        <p class="mt-4 max-w-2xl text-ui text-text-secondary">
+          Каталог собран как цельная витрина: разделы открываются быстро, а каждый товар ведет в отдельную карточку
+          с описанием, ценой и оформлением заказа.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/"
+          class="focus-ring inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          На главную
+        </a>
+        <a
+          href="/account/sign-in"
+          class="focus-ring inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          Войти
+        </a>
+      </div>
+    </header>
+
+    <section class="mt-6 rounded-[28px] border border-border-soft bg-surface-1 p-5 shadow-soft sm:p-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Витрина</p>
+          <h2 class="mt-2 font-display text-h2 font-semibold text-text-primary">Весь ассортимент в одном спокойном каталоге</h2>
+        </div>
+        <div class="flex flex-wrap gap-3 text-caption text-text-secondary">
+          <span class="inline-flex h-control-md items-center rounded-pill border border-border-soft bg-surface-2 px-4">
+            Товаров: {catalogProducts.length}
+          </span>
+          <span class="inline-flex h-control-md items-center rounded-pill border border-border-soft bg-surface-2 px-4">
+            Категорий: {catalogCategories.length}
+          </span>
+        </div>
+      </div>
+
+      <p class="mt-6 max-w-3xl text-ui text-text-secondary">
+        Каталог собран как стабильная storefront-витрина: можно быстро перейти в нужный раздел, открыть карточку товара
+        и оформить заказ без тяжелого server-side фильтра на каждый запрос.
+      </p>
+    </section>
+
+    <CatalogFilterIsland client:only="react" categories={categoryOptions} totalProducts={catalogProducts.length} />
+
+    <nav class="mt-6 flex flex-wrap gap-3">
+      {catalogCategories.map((category) => (
+        <a
+          href={`#${category.slug}`}
+          class="focus-ring inline-flex h-control-md items-center gap-3 rounded-pill border border-border-soft bg-surface-1 px-4 text-ui text-text-secondary transition duration-base ease-standard hover:border-border-accent hover:text-text-primary"
+        >
+          <span class="inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-border-soft bg-surface-2 px-2 text-caption font-semibold uppercase tracking-[0.16em] text-brand-metal">
+            {getCategoryGlyph(category.slug)}
+          </span>
+          <span>{category.title}</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="mt-10 space-y-14">
+      {productsByCategory.map((category) => (
+        <section id={category.slug} class="defer-render" data-category-section>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Раздел</p>
+              <h2 class="mt-2 font-display text-h1 font-semibold text-text-primary">{category.title}</h2>
+            </div>
+            <p class="text-ui text-text-secondary">{category.products.length} товаров</p>
+          </div>
+
+          <div class="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {category.products.map((product) => (
+              <div
+                data-catalog-product
+                data-category={product.categorySlug}
+                data-stock-qty={product.stockQty}
+                data-search={`${product.title} ${product.description} ${product.sku} ${product.badge}`.toLowerCase()}
+              >
+                <ProductCard product={product} categoryTitle={category.title} />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

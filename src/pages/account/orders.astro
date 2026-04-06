@@ -1,0 +1,38 @@
+---
+import AccountPortalIsland from '../../components/react/account/AccountPortalIsland';
+import AccountTabs from '../../components/astro/account/AccountTabs.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Заказы | NIKITKA PREMIUM" description="История заказов NIKITKA PREMIUM.">
+  <main class="mx-auto min-h-screen w-full max-w-content px-4 pb-20 pt-6 sm:px-6 lg:px-10">
+    <header class="flex flex-col gap-4 border-b border-border-soft pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="text-caption uppercase tracking-[0.24em] text-brand-metal">Кабинет</p>
+        <h1 class="mt-3 font-display text-display font-bold text-text-primary">Заказы</h1>
+        <p class="mt-3 max-w-2xl text-body-lg text-text-secondary">
+          Все заявки, отправленные из магазина. На публичной версии они сохраняются локально в браузере.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/catalog"
+          class="focus-ring inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          Каталог
+        </a>
+        <a
+          href="/account/sign-in"
+          class="focus-ring inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          Войти
+        </a>
+      </div>
+    </header>
+
+    <AccountTabs current="orders" />
+    <AccountPortalIsland client:only="react" view="orders" />
+  </main>
+</BaseLayout>

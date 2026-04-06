@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a reproducible problem in the demo storefront or its setup flow.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please include enough detail for someone else to reproduce it.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug and the affected route or flow.
+      placeholder: The cart drawer opens, but checkout intent never returns success.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps, inputs, and routes.
+      placeholder: |
+        1. Start the app with npm run dev
+        2. Open /product/belarus-ornament-core-tee
+        3. Add the item to cart
+        4. Submit checkout intent
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected result
+      placeholder: The API should return ok: true and redirect to the order page.
+    validations:
+      required: true
+  - type: input
+    id: actual
+    attributes:
+      label: Actual result
+      placeholder: The API returned a 500 response.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: Include OS, Node version, and whether you used local dev or Worker-style local runtime.
+      placeholder: Windows 11, Node 20, npm run dev
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste relevant errors, console output, or screenshots.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the README and troubleshooting guide
+          required: true
+        - label: This is not a security report
+          required: true

@@ -1,0 +1,70 @@
+---
+import { formatStarsPrice, getProductHref, type CatalogProduct } from '../../../data/catalog';
+
+interface Props {
+  product: CatalogProduct;
+  categoryTitle?: string;
+  featured?: boolean;
+}
+
+const { product, featured = false } = Astro.props;
+---
+
+<article
+  id={`product-${product.id}`}
+  class="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-border-soft bg-surface-1 shadow-soft transition duration-base ease-signature hover:-translate-y-1 hover:border-border-accent hover:shadow-medium"
+>
+  <a
+    href={getProductHref(product)}
+    class="absolute inset-0 z-[1]"
+    aria-label={`Открыть товар ${product.title}`}
+  ></a>
+
+  <div class="relative aspect-[4/5] overflow-hidden bg-stage">
+    <img
+      src={product.image}
+      alt={product.title}
+      width="800"
+      height="1000"
+      loading="lazy"
+      decoding="async"
+      fetchpriority={featured ? 'low' : 'auto'}
+      class="h-full w-full object-cover object-center transition duration-slow ease-signature group-hover:scale-[1.03]"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-overlay-2 via-transparent to-transparent"></div>
+    <div class="absolute right-3 top-3 z-10">
+      <span class="inline-flex h-8 items-center rounded-pill border border-border-soft bg-surface-2 px-3 text-caption uppercase tracking-[0.16em] text-text-secondary">
+        {product.badge}
+      </span>
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col p-4">
+    <div class="relative z-10 flex items-start justify-between gap-3">
+      <h3 class="font-display text-h3 font-semibold text-text-primary">{product.title}</h3>
+      <span class="inline-flex h-8 shrink-0 items-center rounded-pill border border-border-soft bg-surface-2 px-3 text-caption uppercase tracking-[0.16em] text-text-secondary">
+        {product.badge}
+      </span>
+    </div>
+
+    <div class="mt-5 flex items-end justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="font-display text-h3 font-semibold text-text-primary">{formatStarsPrice(product.priceStars)}</span>
+          {product.oldPriceStars && (
+            <span class="text-ui text-text-muted line-through">{formatStarsPrice(product.oldPriceStars)}</span>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 mt-5">
+      <a
+        href={getProductHref(product)}
+        class="inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+      >
+        Открыть товар
+      </a>
+    </div>
+  </div>
+</article>

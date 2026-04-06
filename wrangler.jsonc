@@ -1,0 +1,38 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"main": "dist/_worker.js/index.js",
+	"name": "nikitka-premium-web",
+	"account_id": "1a76e4dc8dd16af3a2b94241a35e46d0",
+	"workers_dev": true,
+	"preview_urls": true,
+  "compatibility_date": "2026-03-07",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+	"vars": {
+		"SITE_URL": "https://nikitka-premium-web.aiartbora.workers.dev",
+		"WORKER_PUBLIC_URL": "https://nikitka-premium-web.aiartbora.workers.dev"
+	},
+	"assets": {
+		"binding": "ASSETS",
+		"directory": "./dist",
+		"run_worker_first": true
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "nikitka-store",
+			"database_id": "fc0683fc-a3dd-4846-b992-3619b78ef0ea"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "d49e38ecad2a4227a8b9b07d73d8323b"
+		}
+	],
+	"observability": {
+    "enabled": true
+  }
+}

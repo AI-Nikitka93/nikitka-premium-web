@@ -1,0 +1,153 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        canvas: 'var(--color-bg-canvas)',
+        elevated: 'var(--color-bg-elevated)',
+        stage: 'var(--color-bg-stage)',
+        overlay: {
+          1: 'var(--color-overlay-1)',
+          2: 'var(--color-overlay-2)',
+        },
+        surface: {
+          1: 'var(--color-surface-1)',
+          2: 'var(--color-surface-2)',
+          3: 'var(--color-surface-3)',
+          glass: 'var(--color-surface-glass)',
+          ai: 'var(--color-surface-ai)',
+        },
+        brand: {
+          DEFAULT: 'var(--color-primary)',
+          hover: 'var(--color-primary-hover)',
+          active: 'var(--color-primary-active)',
+          metal: 'var(--color-secondary)',
+          'metal-hover': 'var(--color-secondary-hover)',
+          ai: 'var(--color-ai)',
+          'ai-hover': 'var(--color-ai-hover)',
+        },
+        text: {
+          primary: 'var(--color-text-primary)',
+          secondary: 'var(--color-text-secondary)',
+          muted: 'var(--color-text-muted)',
+          inverse: 'var(--color-text-inverse)',
+          accent: 'var(--color-text-accent)',
+        },
+        border: {
+          soft: 'var(--color-border-soft)',
+          strong: 'var(--color-border-strong)',
+          accent: 'var(--color-border-accent)',
+          ai: 'var(--color-border-ai)',
+        },
+        feedback: {
+          success: 'var(--color-success)',
+          warning: 'var(--color-warning)',
+          danger: 'var(--color-danger)',
+          info: 'var(--color-info)',
+        },
+      },
+      fontFamily: {
+        display: ['var(--font-display)'],
+        body: ['var(--font-body)'],
+        mono: ['var(--font-mono)'],
+      },
+      fontSize: {
+        hero: ['var(--font-size-hero)', { lineHeight: 'var(--line-height-tight)' }],
+        display: ['var(--font-size-display)', { lineHeight: 'var(--line-height-heading)' }],
+        h1: ['var(--font-size-h1)', { lineHeight: 'var(--line-height-heading)' }],
+        h2: ['var(--font-size-h2)', { lineHeight: 'var(--line-height-heading)' }],
+        h3: ['var(--font-size-h3)', { lineHeight: 'var(--line-height-heading)' }],
+        'body-lg': ['var(--font-size-body-lg)', { lineHeight: 'var(--line-height-body)' }],
+        body: ['var(--font-size-body)', { lineHeight: 'var(--line-height-body)' }],
+        ui: ['var(--font-size-ui)', { lineHeight: 'var(--line-height-ui)' }],
+        caption: ['var(--font-size-caption)', { lineHeight: 'var(--line-height-ui)' }],
+      },
+      fontWeight: {
+        regular: 'var(--font-weight-regular)',
+        medium: 'var(--font-weight-medium)',
+        semibold: 'var(--font-weight-semibold)',
+        bold: 'var(--font-weight-bold)',
+      },
+      spacing: {
+        1: 'var(--space-1)',
+        2: 'var(--space-2)',
+        3: 'var(--space-3)',
+        4: 'var(--space-4)',
+        5: 'var(--space-5)',
+        6: 'var(--space-6)',
+        8: 'var(--space-8)',
+        10: 'var(--space-10)',
+        12: 'var(--space-12)',
+        16: 'var(--space-16)',
+        20: 'var(--space-20)',
+        24: 'var(--space-24)',
+      },
+      width: {
+        'control-sm': 'var(--size-control-sm)',
+        'control-md': 'var(--size-control-md)',
+        'control-lg': 'var(--size-control-lg)',
+        'icon-sm': 'var(--size-icon-sm)',
+        'icon-md': 'var(--size-icon-md)',
+        'icon-lg': 'var(--size-icon-lg)',
+      },
+      height: {
+        'control-sm': 'var(--size-control-sm)',
+        'control-md': 'var(--size-control-md)',
+        'control-lg': 'var(--size-control-lg)',
+        'icon-sm': 'var(--size-icon-sm)',
+        'icon-md': 'var(--size-icon-md)',
+        'icon-lg': 'var(--size-icon-lg)',
+      },
+      maxWidth: {
+        content: 'var(--size-max-content)',
+      },
+      borderRadius: {
+        xs: 'var(--radius-xs)',
+        sm: 'var(--radius-sm)',
+        md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+        xl: 'var(--radius-xl)',
+        pill: 'var(--radius-pill)',
+      },
+      boxShadow: {
+        soft: 'var(--shadow-1)',
+        medium: 'var(--shadow-2)',
+        deep: 'var(--shadow-3)',
+        accent: 'var(--shadow-accent)',
+        ai: 'var(--shadow-ai)',
+        focus: 'var(--shadow-focus)',
+      },
+      transitionDuration: {
+        fast: 'var(--duration-fast)',
+        base: 'var(--duration-base)',
+        slow: 'var(--duration-slow)',
+      },
+      transitionTimingFunction: {
+        standard: 'var(--ease-standard)',
+        signature: 'var(--ease-signature)',
+        exit: 'var(--ease-exit)',
+      },
+      zIndex: {
+        base: 'var(--z-base)',
+        header: 'var(--z-header)',
+        drawer: 'var(--z-drawer)',
+        modal: 'var(--z-modal)',
+        toast: 'var(--z-toast)',
+      },
+      keyframes: {
+        'glow-breathe': {
+          '0%, 100%': {
+            boxShadow: '0 0 0 rgba(143, 35, 51, 0)',
+          },
+          '50%': {
+            boxShadow: '0 0 40px rgba(143, 35, 51, 0.18)',
+          },
+        },
+      },
+      animation: {
+        'glow-breathe': 'glow-breathe 6s var(--ease-signature) infinite',
+      },
+    },
+  },
+};

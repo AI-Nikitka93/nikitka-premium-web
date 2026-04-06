@@ -1,0 +1,48 @@
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# cloudflare local state
+.wrangler/
+
+# python cache
+__pycache__/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+*.err.log
+tail-*.txt
+headers.txt
+
+# environment variables
+.env*
+.dev.vars*
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# editor settings
+.vscode/
+
+.vercel
+
+# local verification artifacts
+test-results/
+playwright-home.png
+
+# local html scratch files
+homepage*.html
+catalog-fixed.html
+livecheck.html

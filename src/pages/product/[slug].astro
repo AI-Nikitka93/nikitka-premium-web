@@ -1,0 +1,206 @@
+---
+import ProductCard from '../../components/astro/catalog/ProductCard.astro';
+import ProductPurchasePanelIsland from '../../components/react/product/ProductPurchasePanelIsland';
+import {
+  formatStarsPrice,
+  getBelarusHeritageContext,
+  getProductSizeOptions,
+} from '../../data/catalog';
+import {
+  getStaticRelatedProducts,
+  getStaticProductBySlug,
+  staticCatalogCategories,
+  staticCatalogProducts,
+} from '../../lib/catalogStatic';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const prerender = true;
+
+const slug = Astro.params.slug ?? '';
+const catalogCategories = staticCatalogCategories;
+const catalogProducts = staticCatalogProducts;
+const product = getStaticProductBySlug(slug);
+
+if (!product) {
+  return Astro.redirect('/catalog');
+}
+
+export function getStaticPaths() {
+  return staticCatalogProducts.map((product) => ({
+    params: {
+      slug: product.slug,
+    },
+  }));
+}
+
+const relatedProducts = getStaticRelatedProducts(product, 4);
+const categoryTitle = catalogCategories.find((category) => category.slug === product.categorySlug)?.title ?? 'Collection';
+const productSizes = getProductSizeOptions(product.categorySlug);
+const heritageContext = getBelarusHeritageContext(product.categorySlug);
+---
+
+<BaseLayout
+  title={`${product.title} | NIKITKA PREMIUM`}
+  description={`${product.title} — Belarus Heritage product detail page with premium presentation, size selection and AI-assisted buying flow.`}
+  conciergeProducts={catalogProducts}
+  conciergeContextProduct={{
+    id: product.id,
+    slug: product.slug,
+    title: product.title,
+    categorySlug: product.categorySlug,
+    priceStars: product.priceStars,
+    badge: product.badge,
+  }}
+>
+  <main class="mx-auto min-h-screen w-full max-w-content px-4 pb-20 pt-6 sm:px-6 lg:px-10">
+    <header class="flex flex-col gap-4 border-b border-border-soft pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="text-caption uppercase tracking-[0.24em] text-brand-metal">Товар</p>
+        <h1 class="mt-3 font-display text-display font-bold text-text-primary">{product.title}</h1>
+        <p class="mt-3 max-w-2xl text-body-lg text-text-secondary">
+          Страница товара с акцентом на выбор размера, детали вещи и спокойный маршрут к покупке.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/catalog"
+          class="focus-ring inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          Назад в каталог
+        </a>
+        <a
+          href="/account/sign-in"
+          class="focus-ring inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          Войти
+        </a>
+      </div>
+    </header>
+
+    <section class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)]">
+      <div class="overflow-hidden rounded-[28px] border border-border-soft bg-surface-1 shadow-deep">
+        <div class="aspect-[4/5] overflow-hidden bg-stage">
+          <img
+            src={product.image}
+            alt={product.title}
+            width="1000"
+            height="1250"
+            class="h-full w-full object-cover object-center"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <aside class="rounded-[28px] border border-border-soft bg-surface-1 p-6 shadow-soft sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">{categoryTitle}</p>
+            <h2 class="mt-3 font-display text-h1 font-semibold text-text-primary">{product.title}</h2>
+          </div>
+          <span class="inline-flex h-9 items-center rounded-pill border border-border-soft bg-surface-2 px-4 text-caption uppercase tracking-[0.18em] text-text-secondary">
+            {product.badge}
+          </span>
+        </div>
+
+        <div class="mt-6 flex items-end justify-between gap-4 border-b border-border-soft pb-6">
+          <div class="flex items-end gap-3">
+            <span class="font-display text-display font-bold text-text-primary">{formatStarsPrice(product.priceStars)}</span>
+            {product.oldPriceStars && (
+              <span class="pb-1 text-body-lg text-text-muted line-through">{formatStarsPrice(product.oldPriceStars)}</span>
+            )}
+          </div>
+          <span class="inline-flex h-9 items-center rounded-pill border border-border-soft bg-surface-2 px-4 text-caption uppercase tracking-[0.18em] text-text-secondary">
+            {product.badge}
+          </span>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <div class="rounded-pill border border-border-soft bg-surface-2 px-4 py-2 text-caption uppercase tracking-[0.18em] text-text-secondary">
+            SKU {product.sku}
+          </div>
+          <div class="rounded-pill border border-border-soft bg-surface-2 px-4 py-2 text-caption uppercase tracking-[0.18em] text-text-secondary">
+            Размеры {productSizes.join(' / ')}
+          </div>
+          <div class="rounded-pill border border-border-soft bg-surface-2 px-4 py-2 text-caption uppercase tracking-[0.18em] text-text-secondary">
+            {product.stockQty > 0 ? `${product.stockQty} в наличии` : 'Нет в наличии'}
+          </div>
+        </div>
+
+        <p class="mt-6 text-body-lg text-text-secondary">{product.description}</p>
+
+        <div class="mt-8 rounded-2xl border border-border-soft bg-surface-2 p-5">
+          <p class="text-caption uppercase tracking-[0.18em] text-brand-metal">Покупка</p>
+          <p class="mt-3 text-ui text-text-secondary">
+            Выберите размер, добавьте товар в корзину и отправьте заявку прямо с этой страницы.
+          </p>
+          <div class="mt-5">
+            <ProductPurchasePanelIsland product={product} client:only="react" />
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="mt-14 grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)]">
+      <article class="rounded-[28px] border border-border-soft bg-surface-1 p-6 shadow-soft sm:p-8">
+        <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Описание</p>
+        <h2 class="mt-3 font-display text-h2 font-semibold text-text-primary">Полное описание</h2>
+        <p class="mt-4 text-ui text-text-secondary">
+          {product.description} Сначала вы видите саму вещь и принимаете решение о покупке, а затем уже переходите к деталям и дополнительной информации.
+        </p>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-border-soft bg-surface-2 p-4">
+            <p class="text-caption uppercase tracking-[0.18em] text-brand-metal">Характер вещи</p>
+            <p class="mt-2 text-ui text-text-secondary">
+              Темная палитра и сдержанные акценты делают вещь выразительной и цельной, без ощущения случайного декора.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-border-soft bg-surface-2 p-4">
+            <p class="text-caption uppercase tracking-[0.18em] text-brand-metal">Помощь с выбором</p>
+            <p class="mt-2 text-ui text-text-secondary">
+              Если сомневаетесь в размере или хотите подобрать сочетание, откройте помощника прямо со страницы товара.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-[28px] border border-border-ai bg-surface-ai p-6 shadow-ai sm:p-8">
+        <p class="text-caption uppercase tracking-[0.22em] text-brand-ai">Belarus Heritage</p>
+        <h2 class="mt-3 font-display text-h2 font-semibold text-text-primary">Культурный контекст</h2>
+        <p class="mt-4 text-ui text-text-secondary">{heritageContext}</p>
+        <div class="mt-6 rounded-2xl border border-border-soft bg-[rgba(9,17,14,0.32)] p-4">
+          <p class="text-caption uppercase tracking-[0.18em] text-text-muted">Почему это работает</p>
+          <p class="mt-2 text-ui text-text-secondary">
+            В основе коллекции архитектура, лес, Минск, орнамент и символы, переведенные в форму, ритм и цвет без прямолинейного этно-декора.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="mt-14 rounded-[28px] border border-border-soft bg-surface-1 p-6 shadow-soft sm:p-8">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-caption uppercase tracking-[0.22em] text-brand-metal">Подборка</p>
+          <h2 class="mt-2 font-display text-h1 font-semibold text-text-primary">Соседние товары, которые логично смотреть дальше</h2>
+        </div>
+        <a
+          href="/catalog"
+          class="focus-ring inline-flex h-control-md items-center justify-center rounded-pill border border-border-strong bg-surface-2 px-5 text-ui font-medium text-text-primary shadow-soft transition duration-base ease-standard hover:border-border-accent hover:bg-surface-3"
+        >
+          Вернуться в каталог
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {relatedProducts.map((relatedProduct) => (
+          <ProductCard
+            product={relatedProduct}
+            categoryTitle={catalogCategories.find((category) => category.slug === relatedProduct.categorySlug)?.title}
+          />
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

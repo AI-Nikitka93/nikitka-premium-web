@@ -1,0 +1,111 @@
+:root {
+  --font-display: "Manrope", "Geist", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", monospace;
+
+  --color-bg-canvas: #09110e;
+  --color-bg-elevated: #0d1612;
+  --color-bg-stage: #12201b;
+  --color-bg-inverse: #e9e1d6;
+
+  --color-surface-1: rgba(16, 28, 23, 0.92);
+  --color-surface-2: rgba(21, 35, 29, 0.96);
+  --color-surface-3: rgba(28, 46, 38, 0.98);
+  --color-surface-glass: rgba(17, 28, 24, 0.72);
+  --color-surface-ai: rgba(31, 22, 24, 0.94);
+
+  --color-primary: #8f2333;
+  --color-primary-hover: #a92b3d;
+  --color-primary-active: #731b29;
+  --color-secondary: #c7a56a;
+  --color-secondary-hover: #d5b57d;
+  --color-ai: #6f8f83;
+  --color-ai-hover: #82a499;
+
+  --color-text-primary: #f3efe8;
+  --color-text-secondary: #c9c0b4;
+  --color-text-muted: #958c82;
+  --color-text-inverse: #101312;
+  --color-text-accent: #f7d6db;
+
+  --color-success: #3fa06f;
+  --color-warning: #d39a42;
+  --color-danger: #d35b6b;
+  --color-info: #6f8f83;
+
+  --color-border-soft: rgba(244, 237, 228, 0.08);
+  --color-border-strong: rgba(244, 237, 228, 0.14);
+  --color-border-accent: rgba(143, 35, 51, 0.38);
+  --color-border-ai: rgba(111, 143, 131, 0.32);
+
+  --color-overlay-1: rgba(6, 10, 8, 0.56);
+  --color-overlay-2: rgba(6, 10, 8, 0.78);
+
+  --font-size-hero: clamp(3.5rem, 7vw, 6rem);
+  --font-size-display: clamp(2.5rem, 4vw, 4rem);
+  --font-size-h1: clamp(2rem, 3vw, 3rem);
+  --font-size-h2: clamp(1.5rem, 2vw, 2.25rem);
+  --font-size-h3: 1.25rem;
+  --font-size-body-lg: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-ui: 0.9375rem;
+  --font-size-caption: 0.8125rem;
+
+  --line-height-tight: 1.05;
+  --line-height-heading: 1.12;
+  --line-height-body: 1.55;
+  --line-height-ui: 1.35;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --size-control-sm: 36px;
+  --size-control-md: 44px;
+  --size-control-lg: 52px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-max-content: 1280px;
+
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-2: 0 18px 44px rgba(0, 0, 0, 0.24);
+  --shadow-3: 0 28px 80px rgba(0, 0, 0, 0.34);
+  --shadow-accent: 0 12px 32px rgba(143, 35, 51, 0.24);
+  --shadow-ai: 0 12px 28px rgba(111, 143, 131, 0.18);
+  --shadow-focus: 0 0 0 3px rgba(199, 165, 106, 0.22);
+
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-signature: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --z-base: 1;
+  --z-header: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+}
