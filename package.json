@@ -18,7 +18,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^12.6.12",
+    "@astrojs/cloudflare": "^13.6.0",
     "@astrojs/react": "^4.4.2",
     "@astrojs/vercel": "^8.2.11",
     "@nanostores/react": "^1.0.0",
@@ -36,6 +36,6 @@
     "@astrojs/check": "^0.9.6",
     "playwright": "^1.58.2",
     "typescript": "^5.9.3",
-    "wrangler": "^4.78.0"
+    "wrangler": "^4.95.0"
   }
 }
